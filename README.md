@@ -59,11 +59,32 @@ PDF 通常记录的是每段文字在页面上的位置。要得到「项目名�
 
 例如，页面触发「保存」时只向固定接口传递简历数据，实际落盘由主进程完成。TypeScript 描述接口形状，运行时校验负责处理旧版文档、损坏 JSON 及超出限制的输入。[进程桥接接口](src/preload/index.ts) · [文档校验](src/shared/resume.ts)
 
-## 安装包体积与桌面更新
+## 安装包体积优化
 
 **安装包优化。** 在 macOS ARM64 的一次构建对比中，DMG 从约 **149 MiB 降至 128 MiB**，其中 `app.asar` 从约 **42 MiB 降至 6.9 MiB**。排查发现，Vite 已经把部分渲染端依赖编进前端产物，electron-builder 又按运行时依赖将其及传递依赖收集了一遍。调整依赖分类后，保留主进程运行所需的包，以及离线 PDF 解析所需的资源。这组数字来自同平台的历史对比，详细记录包含安装后体积和针对打包产物的验证方式。[包体积优化记录](docs/包体积优化与文字格式.md)
 
-**打包和更新。** electron-builder 为 Windows 生成 NSIS 安装程序，为 macOS 生成 DMG 和 ZIP。打包后的应用使用 electron-updater 检查版本，记录下载进度，下载完成后提供重启安装入口。仓库默认指向本地静态更新源，支持通过环境变量指定服务地址。Windows 验证脚本可构建相邻版本的安装包，用于检查升级与回退流程。[更新实现](src/main/updater.ts) · [Windows 更新验证脚本](scripts/verify-windows-update.mjs)
+## macOS 与 Windows 自动更新
+
+两个平台共用 Electron 主进程中的更新逻辑。打包后的应用在启动时检查一次版本，此后每 10 分钟检查一次。发现目标版本后由 `electron-updater` 在后台下载，下载完成再提示用户「重启安装」或「稍后」。检查结果、下载进度、错误和启动时的实际版本都会写入用户数据目录的 `updater.log`。默认更新源是本机静态服务，可通过 `RESUME_UPDATE_URL` 更换地址。[更新实现](src/main/updater.ts) · [本地更新服务](scripts/update-server.mjs)
+
+### macOS 自动更新
+
+首次安装使用 DMG，后续更新使用 ZIP。以 ARM64 构建为例，更新源中的 `latest-mac.yml` 指定目标版本、ZIP 文件名和 SHA-512 摘要。客户端读取清单后决定是否下载。更新器允许降级，因此也可以将本地更新源切回旧版本，测试回退。判断安装结果时，可以比较重启前后日志中的实际应用版本。[macOS 打包配置](electron-builder.yml)
+
+**本地验证记录（2026-12-04）**　macOS 版 1.0.0 启动后访问了本机更新源，读取到服务器版本 1.0.0，并返回「已是最新版本」。留存的 ARM64 ZIP 的 SHA-512 与清单一致。这条记录覆盖同版本检查；跨版本安装和回退仍需重启后的版本日志确认。
+
+### Windows 自动更新
+
+Windows 使用 NSIS 安装包。更新源提供 `latest.yml`、目标版本的 x64 安装程序和用于差分下载的 `.blockmap` 文件。仓库中的升级验证脚本以当前版本为基线，再构建一个补丁版本，逐个校验清单中的版本、安装包文件名和 SHA-512。[Windows 升级验证脚本](scripts/verify-windows-update.mjs)
+
+脚本在 Windows 上先把基线版本安装到临时目录，写入一份带唯一标记的测试草稿，等待旧版将它保存到简历库。随后切换更新清单，再次启动应用，等待新版安装并重启。通过条件有两个：启动日志中的应用版本已变成目标版本，并且升级前后的 `library.json` 内容一致。两项都通过后才生成 `verified.json`，用于记录版本号和简历保留结果。
+
+在 Windows 项目根目录可运行以下命令复现。当前留存材料包含验证脚本，尚缺 Windows 实机运行生成的 `verified.json`。
+
+```sh
+npm run build
+node scripts/verify-windows-update.mjs
+```
 
 ## 本地运行与验证
 
