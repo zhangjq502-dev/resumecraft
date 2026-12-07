@@ -791,6 +791,24 @@ app
     await click('选择模板')
     writeFileSync(join(folder, 'templates.png'), (await win.webContents.capturePage()).toPNG())
     await click('关闭')
+    await click('选择模板')
+    await js(`document.querySelector('[aria-label="新建墨绿单栏"]').click()`)
+    await until(() => js("document.querySelector('#resume-paper h1')?.textContent.includes('你的姓名')"))
+    assert.equal(await js("getComputedStyle(document.querySelector('#resume-paper')).fontSize"), '14px')
+    await js(`document.querySelector('#resume-paper [data-field="name"] [role=button]').click()`)
+    await fill('编辑姓名', '陈予安')
+    await js(`document.querySelector('[aria-label="编辑姓名"]').blur()`)
+
+    await until(() => js("document.querySelector('#resume-paper h1').textContent.includes('陈予安')"))
+    dialog.showSaveDialog = async () => ({ canceled: false, filePath: join(folder, 'editorial.pdf') })
+    assert.equal((await js("window.resume.exportPDF('墨绿单栏')")).ok, true)
+    await js(`(() => {
+      const input = document.querySelector('[aria-label="自定义主题色"]')
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '#315889')
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })()`)
+    await until(() => js("getComputedStyle(document.querySelector('#resume-paper')).getPropertyValue('--accent').trim() === '#315889'"))
     console.log(
       'SMOKE PASS: library create/copy/switch/delete, snapshot/diff/restore, edit, themes, persistence, validation, JSON, unsafe Markdown, avatar select/remove/restore/JSON/PDF, section forms/visibility/order/mode safety/JSON/PDF, background select/overlay/persist/reset/print exclusion, PDF import/edit/re-export/cancel/OCR rejection, template apply/create/direct edit/sync/PDF, legacy recognition/field hiding/reference layout/colors/PDF privacy, A4 and multi-page PDF'
     )

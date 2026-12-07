@@ -146,3 +146,24 @@ textarea.control {
   span { flex: 1; color: #71717a; font-size: 11px; }
 }
 @media print { .richEditor { display: none !important; } }
+
+.editorialHeader {
+  display: flow-root;
+  overflow: hidden;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.7em;
+  break-inside: avoid;
+  &:empty { display: none; }
+  .basic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(58%);
+    column-gap: 1.2em;
+    align-items: baseline;
+  }
+  [data-contact='main'] {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  [data-contact='extra'], .basic > [data-field='extra'] { grid-column: 1 / -1; }
+  [data-contact='intention'] { margin: 0.15em 0 0; }
+}

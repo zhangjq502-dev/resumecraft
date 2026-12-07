@@ -3,7 +3,7 @@ import { MAX_MARKDOWN_LENGTH, parseDocument, type Result } from '../../shared/re
 import { useResume, example } from './store/resume'
 import { TemplateGallery } from './components/TemplateGallery'
 import { recognizeResume } from '../../shared/recognize-resume'
-import { createTemplateDocument } from '../../shared/templates'
+import { createTemplateDocument, EDITORIAL_TYPE } from '../../shared/templates'
 import { PDFImportDialog } from './components/PDFImportDialog'
 import type { PDFImportDraft } from './utils/import-pdf'
 import { MAX_RESUMES } from '../../shared/library'
@@ -276,7 +276,11 @@ export default function App(): React.JSX.Element {
           current={document.theme}
           onClose={() => setTemplatesOpen(false)}
           onApply={(theme) => {
-            update({ theme })
+            if (theme === 'editorial' && document.theme !== theme) {
+              update({ theme, ...EDITORIAL_TYPE, accentColor: undefined })
+            } else {
+              update({ theme })
+            }
             setTemplatesOpen(false)
           }}
           onCreate={(theme) => {
@@ -508,8 +512,8 @@ export default function App(): React.JSX.Element {
               </label>
               <button
                 disabled={isEditorLocked}
-                title="正文 15 px，行高 1.55"
-                onClick={() => update({ fontSize: 15, lineHeight: 1.55 })}
+                title={document.theme === 'editorial' ? '正文 14 px，行高 1.5' : '正文 15 px，行高 1.55'}
+                onClick={() => update(document.theme === 'editorial' ? EDITORIAL_TYPE : { fontSize: 15, lineHeight: 1.55 })}
               >
                 清晰排版
               </button>
@@ -553,7 +557,7 @@ export default function App(): React.JSX.Element {
       </main>
       <footer className={styles.status} role="status">
         <span>{status}</span>
-        <span>© 2026 ResumeCraft</span>
+        <span>© 2026 张珈乾 保留所有权利 · 联系方式：zhangjq502@gmail.com</span>
       </footer>
     </div>
   )

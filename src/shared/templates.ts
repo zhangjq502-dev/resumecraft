@@ -2,12 +2,15 @@ import type { ResumeDocument, Theme } from './resume'
 import { createForm } from './sections'
 
 export const RESUME_TEMPLATES: { id: Theme; name: string; description: string }[] = [
+  { id: 'editorial', name: '墨绿单栏', description: '小字号、墨绿细线与右对齐日期。' },
   { id: 'standard', name: '标准中文', description: '居中姓名、黑色分隔线，经历日期右对齐。' },
   { id: 'classic', name: '经典单栏', description: '左对齐标题、清晰分隔，适合通用求职。' },
   { id: 'modern', name: '分栏章节', description: '表单章节与正文分列，层次明确。' },
   { id: 'minimal', name: '简约居中', description: '姓名与联系方式居中，正文留白舒展。' },
   { id: 'compact', name: '紧凑专业', description: '较紧凑的章节间距，适合经历较多的简历。' }
 ]
+
+export const EDITORIAL_TYPE = { fontSize: 14, lineHeight: 1.5 } as const
 
 /** 模板只提供样式与可替换的示例内容，不承载独立的用户数据。 */
 export function createTemplateDocument(theme: Theme): ResumeDocument {
@@ -47,7 +50,6 @@ export function createTemplateDocument(theme: Theme): ResumeDocument {
     form,
     editorMode: 'form',
     theme,
-    fontSize: 15,
-    lineHeight: 1.55
+    ...(theme === 'editorial' ? EDITORIAL_TYPE : { fontSize: 15, lineHeight: 1.55 })
   }
 }

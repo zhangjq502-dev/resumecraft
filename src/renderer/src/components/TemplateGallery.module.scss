@@ -161,3 +161,14 @@
     border-color: #222;
   }
 }
+
+.editorial {
+  font-family: 'Songti SC', SimSun, Georgia, serif;
+  strong { color: #17201d; font-size: 13px; }
+  small { border-bottom: 1px solid #24625d; padding-bottom: 6px; }
+  b {
+    border: 0;
+    color: #17201d;
+    &::before { content: ''; display: inline-block; width: 9px; border-top: 2px solid #24625d; margin-right: 4px; vertical-align: middle; }
+  }
+}

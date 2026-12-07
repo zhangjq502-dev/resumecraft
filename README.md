@@ -57,11 +57,10 @@ npm run build:win
 5. 添加多页内容、长网址、表格，导出 PDF 检查 A4 尺寸、分页、中文和文字可选性。
 6. 输入 `<script>`、JavaScript 链接和远程图片，确认不执行、不加载。
 
-## 发布检查
-
-发布副本已通过 24 项自动化测试、ESLint 和 TypeScript 检查。
-`docs/`、学习材料、环境配置、用户简历数据及构建产物不纳入源码发布。
-Electron 界面集成测试与各平台安装包需要在对应环境另行验证。
+## 本次本地验证
+- 数据、简历库、模块表单、PDF 提取、模板及识别回归测试 23 项通过；ESLint、TypeScript 和生产构建通过。
+- Electron 集成测试通过：编辑、主题、草稿、非法参数、JSON 往返、危险 Markdown、A4 和多页 PDF。
+- 已生成 macOS arm64 未签名应用（dist/mac-arm64/ResumeCraft.app）。Windows 构建配置已准备，尚未实际运行 GitHub Actions。
 
 ## 多份简历与版本历史
 - 侧栏支持新建、切换、复制、删除；编辑简历名称即可重命名。最多 30 份简历。

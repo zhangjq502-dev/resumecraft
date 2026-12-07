@@ -279,3 +279,42 @@
     right: 0;
   }
 }
+
+// 14 CSS px = 10.5 pt. Heading sizes follow the editable body size.
+.editorial {
+  --accent: #24625d;
+  color: #202624;
+  font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, Georgia, serif;
+  h1, h2, h3 { color: #17201d; }
+  h1 { font-size: 2em; line-height: 1.22; margin: 0 0 0.12em; }
+  h2 {
+    margin: 1.15em 0 0.55em;
+    border: 0;
+    border-top: 1px solid var(--accent);
+    padding: 0.75em 0 0;
+    font-size: 1.238em;
+    line-height: 1.35;
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 1.4em;
+      height: 0.16em;
+      margin-right: 0.55em;
+      vertical-align: 0.28em;
+      background-color: var(--accent);
+    }
+  }
+  > div:first-of-type + section > h2 { border-top: 0; padding-top: 0; }
+  h3 { font-size: 1.07em; margin: 0.5em 0 0.14em; }
+  h3 > [data-field='major'], h3 > [data-field='degree'], h3 > [data-field='role'] {
+    font-size: 0.9em;
+    font-weight: 400;
+  }
+  p, ul, ol { margin: 0.3em 0; }
+  li { margin: 0.15em 0; }
+  li::marker { color: var(--accent); }
+  [data-field='period'], [data-contact='main'], [data-field='stack'] {
+    color: #444e49;
+    font-variant-numeric: tabular-nums;
+  }
+}

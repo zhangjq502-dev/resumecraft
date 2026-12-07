@@ -3,7 +3,7 @@ import { parseForm, formToMarkdown, type ResumeForm } from './sections'
 import type { ResumeLibrary } from './library'
 
 /** 主进程和渲染进程共用的数据契约；不依赖 Electron 或浏览器 API。 */
-export const THEMES = ['classic', 'modern', 'minimal', 'compact', 'standard'] as const
+export const THEMES = ['classic', 'modern', 'minimal', 'compact', 'standard', 'editorial'] as const
 export type Theme = (typeof THEMES)[number]
 
 /** JSON 备份仅保存内容与版式。version 用于未来识别文件格式并进行迁移。 */

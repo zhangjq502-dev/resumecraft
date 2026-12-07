@@ -1,6 +1,6 @@
 appId: com.resumecraft.app
 productName: ResumeCraft
-copyright: Copyright © 2026 ResumeCraft
+copyright: Copyright © 2026 张珈乾
 directories:
   buildResources: build
   output: dist
@@ -29,3 +29,8 @@ mac:
 dmg:
   artifactName: ${name}-${version}-${arch}.${ext}
 npmRebuild: false
+# 本地更新源：generic provider 指向本地静态服务器，用于完整验证升级与降级。
+# 实际分发时替换为真实 https 地址即可，应用内也支持 RESUME_UPDATE_URL 覆盖。
+publish:
+  provider: generic
+  url: 'http://127.0.0.1:8964/'

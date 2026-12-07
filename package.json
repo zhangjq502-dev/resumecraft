@@ -1,10 +1,10 @@
 {
   "name": "resumecraft",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local-first Markdown resume editor with A4 PDF export",
   "main": "./out/main/index.js",
-  "author": "zhangjq502-dev",
-  "homepage": "https://github.com/zhangjq502-dev/resumecraft",
+  "author": "example.com",
+  "homepage": "https://electron-vite.org",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",
@@ -25,11 +25,13 @@
     "prebuild": "node scripts/prepare-pdf.mjs"
   },
   "dependencies": {
-    "@electron-toolkit/utils": "^4.0.0"
+    "@electron-toolkit/utils": "^4.0.0",
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config-prettier": "^3.0.1",
     "@electron-toolkit/eslint-config-ts": "^4.0.0",
+    "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/tsconfig": "^2.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
@@ -42,20 +44,15 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "pdfjs-dist": "^6.4.299",
     "prettier": "^3.9.10",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "sass": "^1.106.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.4",
-    "@electron-toolkit/preload": "^3.0.2",
-    "pdfjs-dist": "^6.4.299",
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
     "zustand": "^5.0.15"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/zhangjq502-dev/resumecraft.git"
   }
 }

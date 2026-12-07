@@ -323,17 +323,7 @@ export function EditableResume({
       </div>
     )
   }
-  const sections =
-    document.theme === 'standard'
-      ? [
-          ...document.form.sections.filter((section) =>
-            ['basic', 'intention'].includes(section.kind)
-          ),
-          ...document.form.sections.filter(
-            (section) => !['basic', 'intention'].includes(section.kind)
-          )
-        ]
-      : document.form.sections
+  const sections = document.form.sections
   const renderSections = (selectedSections: ResumeSection[]): React.JSX.Element => (
     <>
       {selectedSections
@@ -374,9 +364,9 @@ export function EditableResume({
         })}
     </>
   )
-  return document.theme === 'standard' ? (
+  return document.theme === 'standard' || document.theme === 'editorial' ? (
     <>
-      <div className={styles.headerGroup}>
+      <div className={document.theme === 'editorial' ? styles.editorialHeader : styles.headerGroup}>
         {renderSections(
           sections.filter((section) => ['basic', 'intention'].includes(section.kind))
         )}

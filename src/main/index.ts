@@ -14,6 +14,7 @@ import { is, optimizer } from '@electron-toolkit/utils'
 import { parseDocument, type Result } from '../shared/resume'
 import { AppearanceStorage } from './appearance-storage'
 import { LibraryStorage } from './library-storage'
+import { startAutoUpdate } from './updater'
 
 // 主进程拥有系统能力：窗口、文件系统和打印。渲染页面只能调用 preload 公开的接口。
 let mainWindow: BrowserWindow | null = null
@@ -298,6 +299,8 @@ app.whenReady().then(() => {
   app.setAppUserModelId('com.resumecraft.app')
   app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
   registerServices()
+  // 打包后的应用启动自动更新；开发环境内部会自动跳过。
+  startAutoUpdate(app.getPath('userData'))
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
